@@ -18,38 +18,41 @@
             <MudCard>
                 <MudCardContent>
                     <MudStack Spacing="4">
-                        <MudTextField T="string" Variant="Variant.Filled" Label="Name" Value="ConfigurationModel.Name"/>
-                        <MudTextField T="string" Variant="Variant.Filled" Label="Password" Value="ConfigurationModel.Password"/>
+                        <MudTextField T="string" Variant="Variant.Filled" Label="Name" @bind-Value="ConfigurationModel.Name"/>
+                        <MudTextField T="string" Variant="Variant.Filled" Label="Password" @bind-Value="ConfigurationModel.Password"/>
 
-                        <MudSelect T="int" Variant="Variant.Filled" Label="Mode" Value="ConfigurationModel.Mode">
-                            @foreach (var (gameMode, index) in _gameModes.Select((index, gameMode) => (index, gameMode)))
-                            {
-                                <MudSelectItem T="int" Value="@index">@gameMode</MudSelectItem>
-                            }
-                        </MudSelect>
+						<MudSelect T="int" Variant="Variant.Filled" Label="Mode" @bind-Value="ConfigurationModel.Mode">
+							@foreach (var (gameMode, index) in _gameModes.Select((index, gameMode) => (index, gameMode)))
+							{
+								<MudSelectItem T="int" Value="@index">@gameMode</MudSelectItem>
+							}
+						</MudSelect>
 
-                        <MudSelect T="int" Variant="Variant.Filled" Label="Team Mode" Value="ConfigurationModel.TeamMode">
-                            @foreach (var (teamMode, index) in _teamModes.Select((index, teamMode) => (index, teamMode)))
-                            {
-                                <MudSelectItem T="int" Value="@index">@teamMode</MudSelectItem>
-                            }
-                        </MudSelect>
+						<MudSelect T="int" Variant="Variant.Filled" Label="Team Mode" @bind-Value="ConfigurationModel.TeamMode">
+							@foreach (var (teamMode, index) in _teamModes.Select((index, teamMode) => (index, teamMode)))
+							{
+								<MudSelectItem T="int" Value="@index">@teamMode</MudSelectItem>
+							}
+						</MudSelect>
 
-                        <MudSelect T="int" Variant="Variant.Filled" Label="Score Mode" Value="ConfigurationModel.ScoreMode">
-                            @foreach (var (scoreMode, index) in _scoreModes.Select((index, scoreMode) => (index, scoreMode)))
-                            {
-                                <MudSelectItem T="int" Value="@index">@scoreMode</MudSelectItem>
-                            }
-                        </MudSelect>
+						<MudSelect T="int" Variant="Variant.Filled" Label="Score Mode" @bind-Value="ConfigurationModel.ScoreMode">
+							@foreach (var (scoreMode, index) in _scoreModes.Select((index, scoreMode) => (index, scoreMode)))
+							{
+								<MudSelectItem T="int" Value="@index">@scoreMode</MudSelectItem>
+							}
+						</MudSelect>
 
-                        <MudSelect T="string" Variant="Variant.Filled" Label="Mods" SelectedValues="ConfigurationModel.Mods" MultiSelection="true">
+
+
+                        <MudSelect T="string" Variant="Variant.Filled" Label="Mods" @bind-SelectedValues="_tempSelectedMods" MultiSelection="true">
                             @foreach (var mods in _mods)
                             {
                                 <MudSelectItem Value="@mods">@mods</MudSelectItem>
                             }
                         </MudSelect>
 
-                        <MudNumericField T="int?" Variant="Variant.Filled" Label="Size" Min="1" Max="16" Value="ConfigurationModel.Size"/>
+                        <MudNumericField T="int" Variant="Variant.Filled" Label="Size" Min="1" Max="16" @bind-Value="ConfigurationModel.Size"/>
+
                     </MudStack>
                 </MudCardContent>
             </MudCard>
@@ -59,7 +62,7 @@
                 @if (ConfigurationModel.Behaviours != null && ConfigurationModel.Behaviours.Contains("MapManagerBehavior"))
                 {
                     <MudItem xs="12" sm="12">
-                        <MapManagerBehaviorConfig LobbyId="LobbyId"/>
+                        <MapManagerBehaviorConfig @ref="_mapManagerConfig" LobbyId="LobbyId"/>
                     </MudItem> 
                 }
             </MudGrid>
@@ -79,8 +82,9 @@
             </MudCard>
         </MudItem>
     </MudGrid>
-    <MudButton Variant="Variant.Filled" Color="Color.Success" Class="mt-6">Save</MudButton>
+    <MudButton Variant="Variant.Filled" Color="Color.Success" Class="mt-6" OnClick="SaveAllAsync">Save</MudButton>
 </MudContainer>
+
 
 @* ReSharper disable once NotAccessedField.Compiler *@
 @code {
